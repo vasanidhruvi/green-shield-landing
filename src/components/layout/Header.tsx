@@ -27,7 +27,7 @@ export function Header() {
           </a>
         </nav>
         <Button asChild>
-          <a href="/#dashboard">Get Started</a>
+          <a href="/contact">Contact</a>
         </Button>
       </div>
     </header>
