@@ -5,22 +5,16 @@ import Image from "next/image";
 
 const teamMembers = [
   {
-    name: "Jane Doe",
-    role: "Founder & CEO",
+    name: "Dhruvi",
+    role: "Co-founder & CEO",
     avatar: "https://picsum.photos/200/200?random=1",
-    bio: "Jane is passionate about leveraging technology to create a sustainable future for generations to come.",
+    bio: "Dhruvi is passionate about leveraging technology to create a sustainable future for generations to come.",
   },
   {
-    name: "John Smith",
-    role: "Lead Developer",
+    name: "Purvang",
+    role: "Co-founder & CTO",
     avatar: "https://picsum.photos/200/200?random=2",
-    bio: "John is the mastermind behind the Green Shield platform, dedicated to creating intuitive and impactful user experiences.",
-  },
-  {
-    name: "Emily White",
-    role: "Sustainability Expert",
-    avatar: "https://picsum.photos/200/200?random=3",
-    bio: "Emily brings years of research in environmental science to ensure our tips and metrics are accurate and effective.",
+    bio: "Purvang is the mastermind behind the Green Shield platform, dedicated to creating intuitive and impactful user experiences.",
   },
 ];
 
@@ -78,7 +72,7 @@ export default function AboutPage() {
                 The passionate individuals behind Green Shield.
               </p>
             </div>
-            <div className="mt-12 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-2">
               {teamMembers.map((member) => (
                 <div key={member.name} className="flex flex-col items-center text-center">
                   <Avatar className="h-24 w-24">
