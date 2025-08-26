@@ -48,7 +48,7 @@ export function DashboardPreview() {
   const [diet, setDiet] = useState(50);
   const [preferences, setPreferences] = useState("");
   const [sustainabilityScore, setSustainabilityScore] = useState(0);
-  const [aiTip, setAiTip] = useState("");
+  const [aiTip, setAiTip] = useState<{title: string, description: string} | null>(null);
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
@@ -70,7 +70,7 @@ export function DashboardPreview() {
         userScore: sustainabilityScore,
         userPreferences: preferences || "general sustainability",
       });
-      setAiTip(result.tip);
+      setAiTip(result);
     });
   };
 
@@ -214,8 +214,8 @@ export function DashboardPreview() {
                     </div>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-foreground">Your Personalized Tip</h4>
-                    <p className="mt-1 text-muted-foreground">{aiTip}</p>
+                    <h4 className="font-semibold text-foreground">{aiTip.title}</h4>
+                    <p className="mt-1 text-muted-foreground">{aiTip.description}</p>
                   </div>
                 </div>
               </div>
