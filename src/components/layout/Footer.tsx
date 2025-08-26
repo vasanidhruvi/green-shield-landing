@@ -25,6 +25,7 @@ export function Footer() {
               <h3 className="font-semibold text-foreground">Resources</h3>
               <ul className="mt-4 space-y-2 text-sm">
                 <li><a href="/about" className="text-muted-foreground hover:text-primary">About Us</a></li>
+                <li><a href="/blog" className="text-muted-foreground hover:text-primary">Blog</a></li>
                 <li><a href="/faq" className="text-muted-foreground hover:text-primary">FAQ</a></li>
                 <li><a href="/contact" className="text-muted-foreground hover:text-primary">Contact</a></li>
               </ul>
