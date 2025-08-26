@@ -102,7 +102,10 @@ export function DashboardPreview() {
               </CardHeader>
               <CardContent className="grid gap-6">
                 <div className="grid gap-2">
-                  <Label htmlFor="energy">Energy Consumption</Label>
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="energy">Energy Consumption</Label>
+                    <span className="font-medium text-foreground">{energy}</span>
+                  </div>
                   <Slider
                     id="energy"
                     value={[energy]}
@@ -112,7 +115,10 @@ export function DashboardPreview() {
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="travel">Travel Footprint</Label>
+                   <div className="flex items-center justify-between">
+                    <Label htmlFor="travel">Travel Footprint</Label>
+                    <span className="font-medium text-foreground">{travel}</span>
+                  </div>
                   <Slider
                     id="travel"
                     value={[travel]}
@@ -122,7 +128,10 @@ export function DashboardPreview() {
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="diet">Diet Choices</Label>
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="diet">Diet Choices</Label>
+                    <span className="font-medium text-foreground">{diet}</span>
+                  </div>
                   <Slider
                     id="diet"
                     value={[diet]}
