@@ -1,3 +1,4 @@
+"use client";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
@@ -15,49 +16,74 @@ export default function TermsOfServicePage() {
 
             <h2 className="mt-12 text-2xl font-bold tracking-tight text-foreground">1. Agreement to Terms</h2>
             <p>
-              By using our application, Green Shield ("the App"), you agree to be bound by these Terms of Service. If you do not agree to these Terms, do not use the App.
+              By downloading, accessing, or using the Green Shield mobile app ("App"), you ("User") agree to abide by these Terms of Service ("Terms"). If you do not agree with any part of these Terms, please do not use the App.
             </p>
 
-            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">2. Use of the App</h2>
+            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">2. License to Use</h2>
             <p>
-              You may use the App only if you can form a binding contract with Green Shield, and only in compliance with these Terms and all applicable laws. When you create your Green Shield account, you must provide us with accurate and complete information.
+              Green Shield grants you a non-exclusive, non-transferable, revocable license to access and use the App solely for personal, non-commercial purposes. We may terminate this license at any time without prior notice.
             </p>
 
-            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">3. User Conduct</h2>
+            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">3. User Accounts &amp; Obligations</h2>
+            <p className="font-semibold">Account Creation (if applicable):</p>
             <p>
-              You agree not to use the App to:
+              You may need to register to use certain features. Provide accurate information and safeguard your login credentials. You’re responsible for all account activities.
             </p>
+            <p className="font-semibold">Prohibited Conduct:</p>
+            <p>You agree not to engage in:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Violate any law or regulation.</li>
-              <li>Infringe the rights of any third party, including intellectual property, privacy, or publicity rights.</li>
-              <li>Interfere with or disrupt the App, our servers, or networks.</li>
-              <li>Attempt to gain unauthorized access to the App or another user's account.</li>
+              <li>Illegal or unauthorized activities (e.g., reverse engineering, hacking, copying IP).</li>
+              <li>Harassment, defamation, or uploading harmful content.</li>
+              <li>Misuse of the App in any way that violates these Terms.</li>
             </ul>
 
-            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">4. Content and Accuracy</h2>
+            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">4. Content &amp; Intellectual Property</h2>
             <p>
-              The information provided by the App, including sustainability scores and tips, is for informational purposes only. While we strive for accuracy, we make no warranties or guarantees about the completeness, reliability, or accuracy of this information. Your use of any information provided by the App is solely at your own risk.
+              All content, including UI, text, visuals, trademarks, and software, is owned by Green Shield or its licensors.
+            </p>
+            <p>
+              You may not copy, modify, distribute, or use the content beyond the scope of your rights under these Terms.
             </p>
 
-            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">5. Limitation of Liability</h2>
+            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">5. Privacy &amp; Data Processing</h2>
             <p>
-              To the fullest extent permitted by applicable law, Green Shield shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the App.
+              Your use of the App is also governed by our Privacy Policy, which explains how we collect, use, and process your data. Please review it carefully.
             </p>
 
-            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">6. Termination</h2>
+            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">6. Disclaimers &amp; Warranties</h2>
             <p>
-              We may suspend or terminate your access to the App at any time, for any reason, including for any breach of these Terms.
+              The App is provided “as is” with no warranties—whether express or implied—regarding accuracy, reliability, availability, or fitness for a particular purpose.
+            </p>
+            <p>
+              Green Shield is not liable for any errors, interruptions, or miscalculations in the carbon footprint results.
             </p>
 
-            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">7. Changes to Terms</h2>
+            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">7. Limitation of Liability</h2>
             <p>
-              We may modify these Terms from time to time. If we make material changes, we will provide you with notice through the App or by other means. Your continued use of the App after any modification constitutes your acceptance of the new Terms.
+              To the maximum extent permitted by law, Green Shield (and its affiliates, officers, or employees) will not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the App.
             </p>
-            
-            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">8. Contact Us</h2>
+
+            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">8. Termination &amp; Suspension</h2>
             <p>
-              If you have any questions about these Terms, please contact us at contact@greenshield.app.
+              We reserve the right to suspend or terminate your access to the App at our discretion—especially if you violate these Terms—without notice.
             </p>
+
+            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">9. Amendments to Terms</h2>
+            <p>
+              We may update these Terms occasionally. We’ll notify you of major changes via the App or email. Continued use after changes indicates your acceptance of the revised Terms.
+            </p>
+
+            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">10. Governing Law &amp; Dispute Resolution</h2>
+            <p>
+              These Terms are governed by the laws of [Your Jurisdiction]. Any disputes will be resolved in the courts of that jurisdiction (or via arbitration if preferred)—to be specified clearly.
+            </p>
+
+            <h2 className="mt-8 text-2xl font-bold tracking-tight text-foreground">11. Contact</h2>
+            <p>For questions about these Terms, contact us at:</p>
+             <ul className="list-none pl-0 space-y-2">
+              <li>Email: contact@greenshield.app</li>
+              <li>Address: 123 Green Way, Planet Earth</li>
+            </ul>
           </div>
         </div>
       </main>
