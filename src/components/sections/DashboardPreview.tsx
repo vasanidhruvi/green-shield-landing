@@ -206,19 +206,19 @@ export function DashboardPreview() {
               </div>
             )}
             {aiTip && (
-              <div className="mt-4 w-full rounded-lg border bg-accent/50 p-4">
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-                        <Lightbulb className="h-6 w-6 text-primary" />
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-foreground">{aiTip.title}</h4>
-                    <p className="mt-1 text-muted-foreground">{aiTip.description}</p>
-                  </div>
-                </div>
-              </div>
+                <Card className="mt-4 w-full bg-primary/5 border-primary/20">
+                    <CardHeader className="flex flex-row items-start gap-4 space-y-0 p-4">
+                        <div className="flex-shrink-0">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                                <Lightbulb className="h-6 w-6 text-primary" />
+                            </div>
+                        </div>
+                        <div className="flex-1">
+                            <CardTitle className="text-lg font-semibold text-foreground">{aiTip.title}</CardTitle>
+                            <CardDescription className="text-base text-foreground/80 pt-1">{aiTip.description}</CardDescription>
+                        </div>
+                    </CardHeader>
+                </Card>
             )}
           </CardFooter>
         </Card>
