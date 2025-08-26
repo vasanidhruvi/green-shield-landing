@@ -32,8 +32,8 @@ export function Footer() {
             <div>
               <h3 className="font-semibold text-foreground">Legal</h3>
               <ul className="mt-4 space-y-2 text-sm">
-                <li><a href="#" className="text-muted-foreground hover:text-primary">Privacy Policy</a></li>
-                <li><a href="#" className="text-muted-foreground hover:text-primary">Terms of Service</a></li>
+                <li><a href="/privacy-policy" className="text-muted-foreground hover:text-primary">Privacy Policy</a></li>
+                <li><a href="/terms-of-service" className="text-muted-foreground hover:text-primary">Terms of Service</a></li>
               </ul>
             </div>
           </div>
