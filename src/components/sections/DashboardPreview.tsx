@@ -176,37 +176,49 @@ export function DashboardPreview() {
             </div>
           </div>
           <CardFooter className="flex-col items-start gap-4 border-t p-6">
-            <div className="w-full space-y-2">
-              <Label htmlFor="preferences">
-                Tell us your preferences for a better tip (optional)
-              </Label>
-              <Input
-                id="preferences"
-                value={preferences}
-                onChange={(e) => setPreferences(e.target.value)}
-                placeholder="e.g., 'I live in an apartment', 'I like cooking'"
-              />
+            <div className="grid w-full gap-4 md:grid-cols-2">
+                <div className="space-y-2">
+                    <Label htmlFor="preferences">
+                        Tell us your preferences for a better tip (optional)
+                    </Label>
+                    <Input
+                        id="preferences"
+                        value={preferences}
+                        onChange={(e) => setPreferences(e.target.value)}
+                        placeholder="e.g., 'I live in an apartment', 'I like cooking'"
+                    />
+                </div>
+                <div className="flex items-end">
+                    <Button onClick={handleGetTip} disabled={isPending} className="w-full md:w-auto">
+                        {isPending ? (
+                            <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                        ) : (
+                            <Lightbulb className="mr-2 h-4 w-4" />
+                        )}
+                        Get AI Tip
+                    </Button>
+                </div>
             </div>
-            <Button onClick={handleGetTip} disabled={isPending}>
-              {isPending ? (
+             {isPending && !aiTip && (
+              <div className="flex items-center text-sm text-muted-foreground mt-4 w-full">
                 <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-              ) : (
-                <Lightbulb className="mr-2 h-4 w-4" />
-              )}
-              Get AI Tip
-            </Button>
+                Generating your personalized tip...
+              </div>
+            )}
             {aiTip && (
-              <Card className="w-full bg-primary/10">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-lg text-primary">
-                    <Lightbulb />
-                    Personalized Tip
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-foreground">{aiTip}</p>
-                </CardContent>
-              </Card>
+              <div className="mt-4 w-full rounded-lg border bg-accent/50 p-4">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
+                        <Lightbulb className="h-6 w-6 text-primary" />
+                    </div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground">Your Personalized Tip</h4>
+                    <p className="mt-1 text-muted-foreground">{aiTip}</p>
+                  </div>
+                </div>
+              </div>
             )}
           </CardFooter>
         </Card>
