@@ -1,24 +1,28 @@
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { LineChart, Lightbulb, Footprints, Users } from "lucide-react";
+import Image from "next/image";
 
 const benefits = [
   {
-    icon: <LineChart className="h-8 w-8 text-primary" />,
+    image: "https://picsum.photos/400/300",
+    hint: "data analytics",
     title: "Track Your Impact",
     description: "Visualize your carbon footprint with intuitive charts and data.",
   },
   {
-    icon: <Lightbulb className="h-8 w-8 text-primary" />,
+    image: "https://picsum.photos/400/300",
+    hint: "bright idea",
     title: "Get Personalized Tips",
     description: "Receive AI-powered suggestions tailored to your lifestyle.",
   },
   {
-    icon: <Footprints className="h-8 w-8 text-primary" />,
+    image: "https://picsum.photos/400/300",
+    hint: "nature path",
     title: "Reduce Your Footprint",
     description: "Make meaningful changes that contribute to a healthier planet.",
   },
   {
-    icon: <Users className="h-8 w-8 text-primary" />,
+    image: "https://picsum.photos/400/300",
+    hint: "community people",
     title: "Join a Community",
     description: "Connect with others who are passionate about sustainability.",
   },
@@ -38,11 +42,18 @@ export function BenefitsSection() {
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit) => (
-            <Card key={benefit.title} className="text-center transition-transform hover:scale-105 hover:shadow-lg bg-card">
-              <CardHeader className="items-center">
-                <div className="mb-4 rounded-full bg-primary/10 p-4">
-                  {benefit.icon}
-                </div>
+            <Card key={benefit.title} className="text-center transition-transform hover:scale-105 hover:shadow-lg bg-card overflow-hidden">
+               <div className="aspect-video overflow-hidden">
+                <Image
+                  src={benefit.image}
+                  alt={benefit.title}
+                  width={400}
+                  height={300}
+                  className="object-cover transition-transform hover:scale-110"
+                  data-ai-hint={benefit.hint}
+                />
+              </div>
+              <CardHeader>
                 <CardTitle>{benefit.title}</CardTitle>
                 <CardDescription className="pt-2">{benefit.description}</CardDescription>
               </CardHeader>
