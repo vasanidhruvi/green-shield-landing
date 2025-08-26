@@ -56,7 +56,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               width={1200}
               height={600}
               className="rounded-xl shadow-2xl ring-1 ring-border aspect-video object-cover"
-              data-ai-hint="blog post image"
+              data-ai-hint="footprint illustration"
             />
           </div>
 
