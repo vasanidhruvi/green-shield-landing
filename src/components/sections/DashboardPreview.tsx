@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/chart";
 import { PieChart, Pie, Cell } from "recharts";
 import { getAiTipAction } from "@/app/actions";
-import { Lightbulb, LoaderCircle } from "lucide-react";
+import { Lightbulb, LoaderCircle, Bolt, Car, Salad } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const chartConfig = {
@@ -75,13 +75,13 @@ export function DashboardPreview() {
   };
   
   const getScoreColor = (score: number) => {
-    if (score > 75) return "text-green-600";
+    if (score > 75) return "text-primary";
     if (score > 40) return "text-yellow-500";
     return "text-red-500";
   }
 
   return (
-    <section id="dashboard" className="bg-muted/50 py-16 sm:py-24">
+    <section id="dashboard" className="py-16 sm:py-24">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -92,17 +92,20 @@ export function DashboardPreview() {
           </p>
         </div>
         <Card className="mt-12 overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-3">
-            <div className="lg:col-span-2">
+          <div className="grid grid-cols-1 lg:grid-cols-5">
+            <div className="lg:col-span-3 border-r">
               <CardHeader>
-                <CardTitle>Your Sustainability Score</CardTitle>
+                <CardTitle>Your Sustainability Controls</CardTitle>
                 <CardDescription>
-                  Adjust the sliders to reflect your lifestyle habits. Lower is better.
+                  Adjust the sliders to reflect your lifestyle habits. Lower consumption is better.
                 </CardDescription>
               </CardHeader>
-              <CardContent className="grid gap-6 p-6">
+              <CardContent className="grid gap-8 p-6">
                 <div className="space-y-4">
-                  <Label htmlFor="energy">Energy Consumption</Label>
+                  <div className="flex items-center gap-2">
+                    <Bolt className="h-5 w-5 text-primary" />
+                    <Label htmlFor="energy" className="font-semibold">Energy Consumption</Label>
+                  </div>
                   <div className="flex items-center gap-4">
                     <Slider
                       id="energy"
@@ -111,11 +114,14 @@ export function DashboardPreview() {
                       max={100}
                       step={1}
                     />
-                    <span className="w-12 text-right font-semibold">{energy}</span>
+                    <span className="w-12 text-right font-semibold text-lg">{energy}</span>
                   </div>
                 </div>
                 <div className="space-y-4">
-                  <Label htmlFor="travel">Travel Footprint</Label>
+                  <div className="flex items-center gap-2">
+                    <Car className="h-5 w-5 text-primary" />
+                    <Label htmlFor="travel" className="font-semibold">Travel Footprint</Label>
+                  </div>
                   <div className="flex items-center gap-4">
                     <Slider
                       id="travel"
@@ -124,11 +130,14 @@ export function DashboardPreview() {
                       max={100}
                       step={1}
                     />
-                     <span className="w-12 text-right font-semibold">{travel}</span>
+                     <span className="w-12 text-right font-semibold text-lg">{travel}</span>
                   </div>
                 </div>
                 <div className="space-y-4">
-                  <Label htmlFor="diet">Diet Choices</Label>
+                  <div className="flex items-center gap-2">
+                    <Salad className="h-5 w-5 text-primary" />
+                    <Label htmlFor="diet" className="font-semibold">Diet Choices</Label>
+                  </div>
                    <div className="flex items-center gap-4">
                     <Slider
                       id="diet"
@@ -137,16 +146,19 @@ export function DashboardPreview() {
                       max={100}
                       step={1}
                     />
-                     <span className="w-12 text-right font-semibold">{diet}</span>
+                     <span className="w-12 text-right font-semibold text-lg">{diet}</span>
                   </div>
                 </div>
               </CardContent>
             </div>
 
-            <div className="relative flex flex-col items-center justify-center p-6 bg-muted/50">
+            <div className="relative flex flex-col items-center justify-center p-6 bg-muted/50 lg:col-span-2">
+               <CardHeader className="text-center absolute top-6">
+                  <CardTitle>Your Sustainability Score</CardTitle>
+               </CardHeader>
               <ChartContainer
                 config={chartConfig}
-                className="mx-auto aspect-square h-[250px]"
+                className="mx-auto aspect-square h-[280px] w-full"
               >
                 <PieChart>
                   <ChartTooltip
@@ -157,23 +169,24 @@ export function DashboardPreview() {
                     data={chartData}
                     dataKey="value"
                     nameKey="name"
-                    innerRadius={80}
-                    outerRadius={110}
+                    innerRadius={90}
+                    outerRadius={120}
                     strokeWidth={2}
                     startAngle={90}
                     endAngle={450}
+                    paddingAngle={2}
                   >
                     {chartData.map((entry) => (
-                       <Cell key={`cell-${entry.name}`} fill={entry.fill} className="focus:outline-none" />
+                       <Cell key={`cell-${entry.name}`} fill={entry.fill} className="focus:outline-none focus:ring-ring" />
                     ))}
                   </Pie>
                 </PieChart>
               </ChartContainer>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className={cn("text-6xl font-bold tracking-tighter", getScoreColor(sustainabilityScore))}>
+              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span className={cn("text-7xl font-bold tracking-tighter", getScoreColor(sustainabilityScore))}>
                     {sustainabilityScore}
                   </span>
-                  <span className="text-sm text-muted-foreground mt-1">Sustainability Score</span>
+                  <span className="text-sm text-muted-foreground mt-1">out of 100</span>
                 </div>
             </div>
           </div>
@@ -198,15 +211,15 @@ export function DashboardPreview() {
               Generate AI Sustainability Tip
             </Button>
             {aiTip && (
-              <Card className="w-full bg-green-50 border-green-200">
+              <Card className="w-full bg-primary/10 border-primary/20">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-lg text-green-800">
+                  <CardTitle className="flex items-center gap-2 text-lg text-primary">
                     <Lightbulb />
                     Your Personalized Tip
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-green-900">{aiTip}</p>
+                  <p className="text-foreground">{aiTip}</p>
                 </CardContent>
               </Card>
             )}
