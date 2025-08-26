@@ -23,6 +23,7 @@ import { PieChart, Pie, Cell } from "recharts";
 import { getAiTipAction } from "@/app/actions";
 import { Lightbulb, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const chartConfig = {
   score: {
@@ -206,19 +207,15 @@ export function DashboardPreview() {
               </div>
             )}
             {aiTip && (
-                <Card className="mt-4 w-full bg-primary/5 border-primary/20">
-                    <CardHeader className="flex flex-row items-start gap-4 space-y-0 p-4">
-                        <div className="flex-shrink-0">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                                <Lightbulb className="h-6 w-6 text-primary" />
-                            </div>
-                        </div>
-                        <div className="flex-1">
-                            <CardTitle className="text-lg font-semibold text-foreground">{aiTip.title}</CardTitle>
-                            <CardDescription className="text-base text-foreground/80 pt-1">{aiTip.description}</CardDescription>
-                        </div>
-                    </CardHeader>
-                </Card>
+              <div className="mt-4 w-full">
+                <Alert className="border-primary/30 bg-primary/5 text-foreground">
+                  <Lightbulb className="h-5 w-5 text-primary" />
+                  <AlertTitle className="font-bold text-primary">{aiTip.title}</AlertTitle>
+                  <AlertDescription className="text-foreground/80">
+                    {aiTip.description}
+                  </AlertDescription>
+                </Alert>
+              </div>
             )}
           </CardFooter>
         </Card>
