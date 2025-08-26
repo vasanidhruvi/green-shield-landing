@@ -7,6 +7,9 @@ export function Header() {
       <div className="container flex h-16 max-w-7xl items-center justify-between">
         <Logo />
         <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+          <a href="/" className="transition-colors hover:text-primary">
+            Home
+          </a>
           <a href="/about" className="transition-colors hover:text-primary">
             About
           </a>
