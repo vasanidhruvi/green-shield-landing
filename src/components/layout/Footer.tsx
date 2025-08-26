@@ -16,17 +16,17 @@ export function Footer() {
             <div>
               <h3 className="font-semibold text-foreground">Quick Links</h3>
               <ul className="mt-4 space-y-2 text-sm">
-                <li><a href="#benefits" className="text-muted-foreground hover:text-primary">Benefits</a></li>
-                <li><a href="#how-it-works" className="text-muted-foreground hover:text-primary">How It Works</a></li>
-                <li><a href="#dashboard" className="text-muted-foreground hover:text-primary">Dashboard</a></li>
+                <li><a href="/#benefits" className="text-muted-foreground hover:text-primary">Benefits</a></li>
+                <li><a href="/#how-it-works" className="text-muted-foreground hover:text-primary">How It Works</a></li>
+                <li><a href="/#dashboard" className="text-muted-foreground hover:text-primary">Dashboard</a></li>
               </ul>
             </div>
             <div>
               <h3 className="font-semibold text-foreground">Resources</h3>
               <ul className="mt-4 space-y-2 text-sm">
-                <li><a href="#" className="text-muted-foreground hover:text-primary">About Us</a></li>
-                <li><a href="#" className="text-muted-foreground hover:text-primary">FAQ</a></li>
-                <li><a href="#" className="text-muted-foreground hover:text-primary">Contact</a></li>
+                <li><a href="/about" className="text-muted-foreground hover:text-primary">About Us</a></li>
+                <li><a href="/faq" className="text-muted-foreground hover:text-primary">FAQ</a></li>
+                <li><a href="/contact" className="text-muted-foreground hover:text-primary">Contact</a></li>
               </ul>
             </div>
             <div>
