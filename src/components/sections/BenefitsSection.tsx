@@ -30,7 +30,7 @@ export function BenefitsSection() {
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Why Choose GreenView?
+            Why Choose Green Shield?
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Everything you need to live a more sustainable life, all in one place.

@@ -11,7 +11,7 @@ export function HeroSection() {
               Understand and Improve Your Carbon Footprint
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground mx-auto lg:mx-0">
-              GreenView gives you the tools to track your environmental impact, discover personalized sustainability tips, and build a greener future.
+              Green Shield gives you the tools to track your environmental impact, discover personalized sustainability tips, and build a greener future.
             </p>
             <div className="mt-8 flex justify-center gap-3 lg:justify-start">
               <Button size="lg" asChild>
@@ -25,7 +25,7 @@ export function HeroSection() {
           <div className="relative mx-auto w-full max-w-2xl">
              <Image
               src="https://picsum.photos/1200/800"
-              alt="GreenView Dashboard Preview"
+              alt="Green Shield Dashboard Preview"
               width={1200}
               height={800}
               className="rounded-xl shadow-2xl ring-1 ring-border"

@@ -40,7 +40,7 @@ export function Footer() {
         </div>
         <div className="mt-8 border-t pt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} GreenView. All rights reserved.
+            © {new Date().getFullYear()} Green Shield. All rights reserved.
           </p>
           <div className="flex space-x-4">
             <a href="#" className="text-muted-foreground hover:text-primary"><Twitter className="h-5 w-5" /></a>

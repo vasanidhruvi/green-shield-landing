@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/toaster"
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
-  title: 'GreenView Dashboard',
+  title: 'Green Shield Dashboard',
   description: 'Your personal guide to a sustainable lifestyle. Track your impact, get AI-powered tips, and reduce your carbon footprint.',
 };
 
