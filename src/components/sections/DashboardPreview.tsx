@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/chart";
 import { PieChart, Pie, Cell } from "recharts";
 import { getAiTipAction } from "@/app/actions";
-import { Lightbulb, LoaderCircle, Bolt, Car, Salad } from "lucide-react";
+import { Lightbulb, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const chartConfig = {
@@ -58,9 +58,9 @@ export function DashboardPreview() {
 
   const chartData = useMemo(() => {
     return [
-      { name: "Energy", value: energy, fill: "var(--color-energy)" },
-      { name: "Travel", value: travel, fill: "var(--color-travel)" },
-      { name: "Diet", value: diet, fill: "var(--color-diet)" },
+      { name: "energy", value: energy, fill: "var(--color-energy)" },
+      { name: "travel", value: travel, fill: "var(--color-travel)" },
+      { name: "diet", value: diet, fill: "var(--color-diet)" },
     ];
   }, [energy, travel, diet]);
 
@@ -73,7 +73,7 @@ export function DashboardPreview() {
       setAiTip(result.tip);
     });
   };
-  
+
   const getScoreColor = (score: number) => {
     if (score > 75) return "text-primary";
     if (score > 40) return "text-yellow-500";
@@ -92,73 +92,52 @@ export function DashboardPreview() {
           </p>
         </div>
         <Card className="mt-12 overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-5">
-            <div className="lg:col-span-3 border-r">
+          <div className="grid grid-cols-1 lg:grid-cols-2">
+            <div className="p-6">
               <CardHeader>
                 <CardTitle>Your Sustainability Controls</CardTitle>
                 <CardDescription>
-                  Adjust the sliders to reflect your lifestyle habits. Lower consumption is better.
+                  Adjust the sliders to reflect your lifestyle habits.
                 </CardDescription>
               </CardHeader>
-              <CardContent className="grid gap-8 p-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2">
-                    <Bolt className="h-5 w-5 text-primary" />
-                    <Label htmlFor="energy" className="font-semibold">Energy Consumption</Label>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <Slider
-                      id="energy"
-                      value={[energy]}
-                      onValueChange={(value) => setEnergy(value[0])}
-                      max={100}
-                      step={1}
-                    />
-                    <span className="w-12 text-right font-semibold text-lg">{energy}</span>
-                  </div>
+              <CardContent className="grid gap-6">
+                <div className="grid gap-2">
+                  <Label htmlFor="energy">Energy Consumption</Label>
+                  <Slider
+                    id="energy"
+                    value={[energy]}
+                    onValueChange={(value) => setEnergy(value[0])}
+                    max={100}
+                    step={1}
+                  />
                 </div>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2">
-                    <Car className="h-5 w-5 text-primary" />
-                    <Label htmlFor="travel" className="font-semibold">Travel Footprint</Label>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <Slider
-                      id="travel"
-                      value={[travel]}
-                      onValueChange={(value) => setTravel(value[0])}
-                      max={100}
-                      step={1}
-                    />
-                     <span className="w-12 text-right font-semibold text-lg">{travel}</span>
-                  </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="travel">Travel Footprint</Label>
+                  <Slider
+                    id="travel"
+                    value={[travel]}
+                    onValueChange={(value) => setTravel(value[0])}
+                    max={100}
+                    step={1}
+                  />
                 </div>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2">
-                    <Salad className="h-5 w-5 text-primary" />
-                    <Label htmlFor="diet" className="font-semibold">Diet Choices</Label>
-                  </div>
-                   <div className="flex items-center gap-4">
-                    <Slider
-                      id="diet"
-                      value={[diet]}
-                      onValueChange={(value) => setDiet(value[0])}
-                      max={100}
-                      step={1}
-                    />
-                     <span className="w-12 text-right font-semibold text-lg">{diet}</span>
-                  </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="diet">Diet Choices</Label>
+                  <Slider
+                    id="diet"
+                    value={[diet]}
+                    onValueChange={(value) => setDiet(value[0])}
+                    max={100}
+                    step={1}
+                  />
                 </div>
               </CardContent>
             </div>
 
-            <div className="relative flex flex-col items-center justify-center p-6 bg-muted/50 lg:col-span-2">
-               <CardHeader className="text-center absolute top-6">
-                  <CardTitle>Your Sustainability Score</CardTitle>
-               </CardHeader>
+            <div className="relative flex flex-col items-center justify-center bg-muted/50 p-6">
               <ChartContainer
                 config={chartConfig}
-                className="mx-auto aspect-square h-[280px] w-full"
+                className="mx-auto aspect-square h-[250px] w-full"
               >
                 <PieChart>
                   <ChartTooltip
@@ -169,15 +148,12 @@ export function DashboardPreview() {
                     data={chartData}
                     dataKey="value"
                     nameKey="name"
-                    innerRadius={90}
-                    outerRadius={120}
+                    innerRadius={80}
+                    outerRadius={110}
                     strokeWidth={2}
-                    startAngle={90}
-                    endAngle={450}
-                    paddingAngle={2}
                   >
                     {chartData.map((entry) => (
-                       <Cell key={`cell-${entry.name}`} fill={entry.fill} className="focus:outline-none focus:ring-ring" />
+                       <Cell key={`cell-${entry.name}`} fill={entry.fill} />
                     ))}
                   </Pie>
                 </PieChart>
@@ -208,14 +184,14 @@ export function DashboardPreview() {
               ) : (
                 <Lightbulb className="mr-2 h-4 w-4" />
               )}
-              Generate AI Sustainability Tip
+              Get AI Tip
             </Button>
             {aiTip && (
-              <Card className="w-full bg-primary/10 border-primary/20">
+              <Card className="w-full bg-primary/10">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-lg text-primary">
                     <Lightbulb />
-                    Your Personalized Tip
+                    Personalized Tip
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
