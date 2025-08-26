@@ -10,11 +10,11 @@ export function Header() {
           <a href="/" className="transition-colors hover:text-primary">
             Home
           </a>
-          <a href="/blog" className="transition-colors hover:text-primary">
-            Blog
-          </a>
           <a href="/about" className="transition-colors hover:text-primary">
             About
+          </a>
+          <a href="/blog" className="transition-colors hover:text-primary">
+            Blog
           </a>
           <a href="/faq" className="transition-colors hover:text-primary">
             FAQ
