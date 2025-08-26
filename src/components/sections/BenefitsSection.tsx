@@ -26,7 +26,7 @@ const benefits = [
 
 export function BenefitsSection() {
   return (
-    <section id="benefits" className="py-16 sm:py-24">
+    <section id="benefits" className="bg-muted/50 py-16 sm:py-24">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -38,7 +38,7 @@ export function BenefitsSection() {
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit) => (
-            <Card key={benefit.title} className="text-center transition-transform hover:scale-105 hover:shadow-lg">
+            <Card key={benefit.title} className="text-center transition-transform hover:scale-105 hover:shadow-lg bg-card">
               <CardHeader className="items-center">
                 <div className="mb-4 rounded-full bg-primary/10 p-4">
                   {benefit.icon}

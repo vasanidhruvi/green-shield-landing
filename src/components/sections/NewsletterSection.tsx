@@ -4,9 +4,9 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 
 export function NewsletterSection() {
   return (
-    <section id="newsletter" className="bg-secondary/30 py-16 sm:py-24">
+    <section id="newsletter" className="py-16 sm:py-24">
       <div className="container mx-auto flex justify-center px-4 sm:px-6 lg:px-8">
-        <Card className="w-full max-w-2xl text-center shadow-lg">
+        <Card className="w-full max-w-2xl text-center bg-muted/50">
           <CardHeader>
             <CardTitle className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Stay Ahead of the Curve

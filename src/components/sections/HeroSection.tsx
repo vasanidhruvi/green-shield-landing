@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
   return (
-    <section className="bg-secondary/30">
-      <div className="container mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section>
+      <div className="container mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-24 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div className="text-center lg:text-left">
             <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl">

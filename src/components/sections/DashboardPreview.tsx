@@ -19,9 +19,10 @@ import {
   ChartTooltipContent,
   ChartConfig,
 } from "@/components/ui/chart";
-import { PieChart, Pie, Cell, Tooltip } from "recharts";
+import { PieChart, Pie, Cell } from "recharts";
 import { getAiTipAction } from "@/app/actions";
 import { Lightbulb, LoaderCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const chartConfig = {
   score: {
@@ -72,9 +73,15 @@ export function DashboardPreview() {
       setAiTip(result.tip);
     });
   };
+  
+  const getScoreColor = (score: number) => {
+    if (score > 75) return "text-green-600";
+    if (score > 40) return "text-yellow-500";
+    return "text-red-500";
+  }
 
   return (
-    <section id="dashboard" className="py-16 sm:py-24">
+    <section id="dashboard" className="bg-muted/50 py-16 sm:py-24">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -84,13 +91,13 @@ export function DashboardPreview() {
             Interact with the controls to see your score change in real-time.
           </p>
         </div>
-        <Card className="mt-12">
+        <Card className="mt-12 overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-3">
-            <div className="lg:col-span-2 lg:border-r">
+            <div className="lg:col-span-2">
               <CardHeader>
                 <CardTitle>Your Sustainability Score</CardTitle>
                 <CardDescription>
-                  Adjust the sliders to reflect your lifestyle habits.
+                  Adjust the sliders to reflect your lifestyle habits. Lower is better.
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-6 p-6">
@@ -104,7 +111,7 @@ export function DashboardPreview() {
                       max={100}
                       step={1}
                     />
-                    <span className="font-semibold">{energy}</span>
+                    <span className="w-12 text-right font-semibold">{energy}</span>
                   </div>
                 </div>
                 <div className="space-y-4">
@@ -117,7 +124,7 @@ export function DashboardPreview() {
                       max={100}
                       step={1}
                     />
-                     <span className="font-semibold">{travel}</span>
+                     <span className="w-12 text-right font-semibold">{travel}</span>
                   </div>
                 </div>
                 <div className="space-y-4">
@@ -130,19 +137,19 @@ export function DashboardPreview() {
                       max={100}
                       step={1}
                     />
-                     <span className="font-semibold">{diet}</span>
+                     <span className="w-12 text-right font-semibold">{diet}</span>
                   </div>
                 </div>
               </CardContent>
             </div>
 
-            <div className="relative flex flex-col items-center justify-center p-6">
+            <div className="relative flex flex-col items-center justify-center p-6 bg-muted/50">
               <ChartContainer
                 config={chartConfig}
                 className="mx-auto aspect-square h-[250px]"
               >
                 <PieChart>
-                  <Tooltip
+                  <ChartTooltip
                     cursor={false}
                     content={<ChartTooltipContent hideLabel />}
                   />
@@ -150,20 +157,23 @@ export function DashboardPreview() {
                     data={chartData}
                     dataKey="value"
                     nameKey="name"
-                    innerRadius={60}
-                    strokeWidth={5}
+                    innerRadius={80}
+                    outerRadius={110}
+                    strokeWidth={2}
+                    startAngle={90}
+                    endAngle={450}
                   >
                     {chartData.map((entry) => (
-                       <Cell key={`cell-${entry.name}`} fill={entry.fill} />
+                       <Cell key={`cell-${entry.name}`} fill={entry.fill} className="focus:outline-none" />
                     ))}
                   </Pie>
                 </PieChart>
               </ChartContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-5xl font-bold text-foreground">
+                  <span className={cn("text-6xl font-bold tracking-tighter", getScoreColor(sustainabilityScore))}>
                     {sustainabilityScore}
                   </span>
-                  <span className="text-sm text-muted-foreground">Score</span>
+                  <span className="text-sm text-muted-foreground mt-1">Sustainability Score</span>
                 </div>
             </div>
           </div>
@@ -188,15 +198,15 @@ export function DashboardPreview() {
               Generate AI Sustainability Tip
             </Button>
             {aiTip && (
-              <Card className="w-full bg-primary/10">
+              <Card className="w-full bg-green-50 border-green-200">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-lg text-primary">
+                  <CardTitle className="flex items-center gap-2 text-lg text-green-800">
                     <Lightbulb />
                     Your Personalized Tip
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-foreground">{aiTip}</p>
+                  <p className="text-green-900">{aiTip}</p>
                 </CardContent>
               </Card>
             )}
