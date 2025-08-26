@@ -2,6 +2,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Image from "next/image";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 const teamMembers = [
   {
@@ -52,7 +53,7 @@ export default function AboutPage() {
                 <Image
                   src="https://picsum.photos/1200/800"
                   alt="Team working together"
-                  layout="fill"
+                  fill
                   objectFit="cover"
                   className="rounded-xl shadow-2xl ring-1 ring-border"
                   data-ai-hint="nature collaboration"
@@ -72,17 +73,23 @@ export default function AboutPage() {
                 The passionate individuals behind Green Shield.
               </p>
             </div>
-            <div className="mt-12 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-2">
+            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:gap-12">
               {teamMembers.map((member) => (
-                <div key={member.name} className="flex flex-col items-center text-center">
-                  <Avatar className="h-24 w-24">
-                    <AvatarImage src={member.avatar} alt={member.name} />
-                    <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <h3 className="mt-4 text-xl font-semibold text-foreground">{member.name}</h3>
-                  <p className="text-primary">{member.role}</p>
-                  <p className="mt-2 text-sm text-muted-foreground">{member.bio}</p>
-                </div>
+                <Card key={member.name} className="overflow-hidden text-center transition-shadow hover:shadow-xl">
+                    <CardHeader className="p-6">
+                        <div className="flex justify-center">
+                            <Avatar className="h-32 w-32 border-4 border-background">
+                                <AvatarImage src={member.avatar} alt={member.name} />
+                                <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                        </div>
+                        <h3 className="mt-4 text-2xl font-bold text-foreground">{member.name}</h3>
+                        <p className="text-primary">{member.role}</p>
+                    </CardHeader>
+                    <CardContent className="px-6 pb-6">
+                        <p className="text-muted-foreground">{member.bio}</p>
+                    </CardContent>
+                </Card>
               ))}
             </div>
           </div>
