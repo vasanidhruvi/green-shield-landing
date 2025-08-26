@@ -1,22 +1,19 @@
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import Image from "next/image";
+import { FileText, Gauge, Target } from "lucide-react";
 
 const steps = [
   {
-    image: "https://picsum.photos/400/300",
-    hint: "data entry form",
+    icon: <FileText className="h-12 w-12 text-primary" />,
     title: "1. Input Your Data",
     description: "Answer a few simple questions about your daily habits in areas like energy, travel, and diet.",
   },
   {
-    image: "https://picsum.photos/400/300",
-    hint: "dashboard score",
+    icon: <Gauge className="h-12 w-12 text-primary" />,
     title: "2. See Your Score",
     description: "Instantly get your personalized sustainability score and see a breakdown of your environmental impact.",
   },
   {
-    image: "https://picsum.photos/400/300",
-    hint: "growth chart",
+    icon: <Target className="h-12 w-12 text-primary" />,
     title: "3. Improve & Track",
     description: "Use our AI-powered tips to lower your score and track your progress towards a greener lifestyle.",
   },
@@ -34,31 +31,20 @@ export function HowItWorksSection() {
             Becoming more sustainable has never been easier.
           </p>
         </div>
-        <div className="relative mt-12">
-          <div className="absolute left-0 top-1/2 hidden h-px w-full -translate-y-1/2 transform border-t-2 border-dashed border-primary/30 lg:block"></div>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
-            {steps.map((step, index) => (
-              <div key={step.title} className="relative flex flex-col items-center text-center">
-                <div className="relative z-10">
-                   <div className="absolute -inset-2 rounded-full bg-primary/20 blur-lg"></div>
-                   <Image
-                    src={step.image}
-                    alt={step.title}
-                    width={160}
-                    height={160}
-                    className="rounded-full ring-4 ring-background relative"
-                    data-ai-hint={step.hint}
-                  />
-                </div>
-                <Card className="mt-[-4rem] w-full pt-[5rem]">
-                  <CardHeader>
-                    <CardTitle>{step.title}</CardTitle>
-                    <CardDescription className="pt-2">{step.description}</CardDescription>
-                  </CardHeader>
-                </Card>
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {steps.map((step) => (
+            <Card key={step.title} className="flex flex-col items-center p-6 text-center transition-shadow hover:shadow-xl bg-muted/30">
+              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
+                {step.icon}
               </div>
-            ))}
-          </div>
+              <CardHeader className="p-0">
+                <CardTitle>{step.title}</CardTitle>
+                <CardDescription className="mt-2">
+                  {step.description}
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
         </div>
       </div>
     </section>
