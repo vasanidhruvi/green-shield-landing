@@ -1,28 +1,24 @@
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import Image from "next/image";
+import { BarChart, Lightbulb, Footprints, Users } from "lucide-react";
 
 const benefits = [
   {
-    image: "https://picsum.photos/400/300",
-    hint: "data analytics",
+    icon: <BarChart className="h-10 w-10 text-primary" />,
     title: "Track Your Impact",
     description: "Visualize your carbon footprint with intuitive charts and data.",
   },
   {
-    image: "https://picsum.photos/400/300",
-    hint: "bright idea",
+    icon: <Lightbulb className="h-10 w-10 text-primary" />,
     title: "Get Personalized Tips",
     description: "Receive AI-powered suggestions tailored to your lifestyle.",
   },
   {
-    image: "https://picsum.photos/400/300",
-    hint: "nature path",
+    icon: <Footprints className="h-10 w-10 text-primary" />,
     title: "Reduce Your Footprint",
     description: "Make meaningful changes that contribute to a healthier planet.",
   },
   {
-    image: "https://picsum.photos/400/300",
-    hint: "community people",
+    icon: <Users className="h-10 w-10 text-primary" />,
     title: "Join a Community",
     description: "Connect with others who are passionate about sustainability.",
   },
@@ -42,18 +38,11 @@ export function BenefitsSection() {
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit) => (
-            <Card key={benefit.title} className="text-center transition-transform hover:scale-105 hover:shadow-lg bg-card overflow-hidden">
-               <div className="aspect-video overflow-hidden">
-                <Image
-                  src={benefit.image}
-                  alt={benefit.title}
-                  width={400}
-                  height={300}
-                  className="object-cover transition-transform hover:scale-110"
-                  data-ai-hint={benefit.hint}
-                />
+            <Card key={benefit.title} className="flex flex-col items-center text-center p-6 transition-transform hover:scale-105 hover:shadow-lg bg-card">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
+                {benefit.icon}
               </div>
-              <CardHeader>
+              <CardHeader className="p-0">
                 <CardTitle>{benefit.title}</CardTitle>
                 <CardDescription className="pt-2">{benefit.description}</CardDescription>
               </CardHeader>
